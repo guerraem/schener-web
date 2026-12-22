@@ -4,6 +4,8 @@
 
 **[Schenèr on BoardGameGeek](https://boardgamegeek.com/boardgame/486133/schener-la-via-contesa)**: download the cards and rules to print and play at the table.
 
+**[Play it online](https://schener-web.onrender.com/)**: deployed version of this web application.
+
 <img src="src/main/resources/static/img/cover.webp" alt="A carrier on the mountain road" width="280">
 
 The web version of a card game about the ancient Via dello Schenèr, the Alpine road between Primiero and
