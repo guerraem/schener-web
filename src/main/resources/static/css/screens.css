@@ -1,0 +1,67 @@
+/* Home page and waiting room. */
+
+.home { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 660px); place-content: start center; align-items: start; gap: 32px; padding: 32px 16px; }
+.home .cover { width: 100%; }
+.home h1 { font-size: 3rem; }
+.home h1 small { display: block; font-size: 1.1rem; font-weight: 400; color: var(--soft-ink); }
+.home h2 { margin-top: 20px; }
+.home h3 { margin: 18px 0 8px; font-size: 1rem; }
+.intro { font-size: 1.15rem; }
+.menu { display: grid; gap: 12px; margin-top: 24px; }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices.small { grid-template-columns: repeat(3, 72px); }
+.choice { text-align: left; }
+.choices.small .choice { text-align: center; }
+.choice span { display: block; font-weight: 400; font-size: .9rem; color: var(--soft-ink); }
+.choice[aria-pressed="true"] { border-color: var(--red); background: #f6e3cf; box-shadow: inset 0 0 0 1px var(--red); }
+
+.player-forms { display: grid; gap: 12px; margin-top: 14px; }
+.player-form { min-width: 0; margin: 0; padding: 8px 14px 14px; border: 1px solid var(--strong); border-radius: 10px; background: var(--light); }
+.player-form legend { padding: 0 6px; font-weight: 600; }
+.player-form input { width: 100%; }
+.characters { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 10px; }
+.character { padding: 0; border: 3px solid transparent; border-radius: 8px; background: none; line-height: 0; }
+.character img { width: 100%; border-radius: 5px; }
+.character[aria-pressed="true"] { border-color: var(--red); }
+.character:disabled { opacity: .25; }
+
+.form-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.code-form label { display: grid; gap: 6px; font-weight: 600; margin-top: 14px; }
+.code { font-size: 1.8rem; letter-spacing: .25em; text-transform: uppercase; text-align: center; }
+.warning { color: var(--red); font-weight: 600; }
+
+.lobby { max-width: 640px; margin: 0 auto; padding: 32px 16px; text-align: center; }
+.big-code { margin: .1em 0; font: 700 3.4rem/1.2 var(--title); letter-spacing: .12em; }
+.share { display: flex; gap: 8px; }
+.share input { flex: 1; min-width: 0; }
+.seats { display: flex; justify-content: center; gap: 14px; margin: 24px 0 8px; }
+.seats figure { flex: 0 1 110px; min-width: 0; margin: 0; padding: 6px; border-radius: 10px; background: var(--light, #0000000a); }
+.seats img, .seats figure div { display: block; width: 100%; aspect-ratio: 70 / 95; border-radius: 6px; }
+.seats .free div { border: 2px dashed var(--line); }
+.seats figcaption { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.missing { color: var(--soft-ink); }
+
+.about { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.home .about h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.video iframe, .video-cover, .video-cover img { display: block; width: 100%; height: 100%; border: 0; }
+.video-cover { padding: 0; border-radius: 0; }
+.video-cover span { position: absolute; top: calc(50% - 29px); right: 14%; width: 84px; height: 58px; padding-left: 5px; border-radius: 14px; background: #7c1c14e6; color: #fff; font-size: 1.8rem; line-height: 58px; text-align: center; }
+.video-cover:hover span { background: #b32d21; }
+.video-note { font-size: .85rem; color: var(--soft-ink); }
+
+@media (max-width: 760px) {
+  .home { grid-template-columns: 1fr; padding-top: 16px; }
+  .home .cover { display: none; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .characters { grid-template-columns: repeat(4, 1fr); max-width: 300px; }
+  .choices { grid-template-columns: 1fr; }
+}
+
+.resume { margin-top: 26px; }
+.home .resume h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.resume-match { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: #f6e3cf66; }
+.resume-match strong, .resume-match span { display: block; }
+.resume-match span { font-size: .9rem; color: var(--soft-ink); }

@@ -1,0 +1,152 @@
+/* Colours, fonts and common controls. */
+
+@font-face { font-family: "Cinzel"; font-weight: 700; font-display: swap; src: url("../fonts/Cinzel-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../fonts/SourceSans3-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../fonts/SourceSans3-Semibold.woff2") format("woff2"); }
+
+:root {
+  --ink: #2f2418;
+  --soft-ink: #6b5a45;
+  --paper: #f4eddd;
+  --sheet: #fdf9ef;
+  --line: #d3c3a3;
+  --red: #7c1c14;
+  --gold: #d9960f;
+  --title: "Cinzel", Georgia, serif;
+  --text: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+/* The colour of a player: light for backgrounds, strong for borders. */
+.orange { --light: #f6d9c0; --strong: #c8692c; }
+.green { --light: #d5e5c8; --strong: #56843a; }
+.yellow { --light: #f2edae; --strong: #9c9112; }
+.purple { --light: #e2d8ee; --strong: #7f63ab; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper) url("../img/paper.webp");
+  background-blend-mode: soft-light;
+  font: 400 1rem/1.4 var(--text);
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--title); line-height: 1.15; color: var(--red); }
+p { margin: .5em 0; }
+
+button, input { font: inherit; color: inherit; }
+
+button {
+  padding: .5em .95em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--red); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+button.primary:hover:not(:disabled) { background: #9a281e; }
+a { color: var(--red); }
+a.button { display: inline-block; padding: .5em .95em; border-radius: 8px; background: var(--red); color: #fff; font-weight: 600; text-decoration: none; }
+a.button:hover { background: #9a281e; }
+button.quiet { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+button.big { padding: .8em 1.4em; font-size: 1.15rem; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+input {
+  padding: .5em .7em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+#top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 6px 16px;
+  background: #3a2a1b;
+  color: #f7ecd4;
+}
+.brand strong { font-family: var(--title); font-size: 1.35rem; margin-right: .4em; }
+.brand span { opacity: .8; }
+#top nav { display: flex; align-items: center; gap: 4px; }
+#top button { padding: .3em .6em; background: none; border-color: transparent; color: inherit; }
+#top .languages { display: flex; }
+#top .language { text-decoration: none; opacity: .65; }
+#top .language[aria-pressed="true"] { opacity: 1; background: #6a4c30; }
+
+.sheet {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  box-shadow: 0 6px 24px #3a2a1b22;
+}
+
+#toasts { position: fixed; z-index: 50; top: 5px; left: 0; right: 0; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.toast {
+  max-width: 90vw;
+  padding: .6em 1.2em;
+  border: 2px solid var(--strong, var(--line));
+  border-radius: 10px;
+  background: var(--light, var(--sheet));
+  font-weight: 600;
+  box-shadow: 0 4px 16px #0004;
+}
+.toast.error { --light: #7c1c14; --strong: #7c1c14; color: #fff; }
+
+dialog {
+  width: min(480px, 94vw);
+  max-height: 90vh;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  color: inherit;
+}
+dialog.wide { width: min(760px, 94vw); }
+dialog::backdrop { background: #2f2418aa; }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.dialog-buttons:empty { display: none; }
+
+.rules section { margin-top: 18px; }
+.rules ul { margin: .4em 0; padding-left: 1.3em; }
+.terrain-rule { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.terrain-rule img { width: 54px; border-radius: 4px; }
+.tag { padding: 0 .45em; border-radius: 4px; color: #fff; font-size: .8em; font-weight: 600; }
+.tag.advanced { background: var(--red); }
+.tag.basic { background: #56843a; }
+
+.ranking { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ranking li { display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-radius: 8px; background: var(--light); }
+.ranking img { width: 44px; border-radius: 4px; }
+.ranking span { margin-left: auto; }
+
+#screen { flex: 1 0 auto; width: 100%; }
+#bottom { padding: 4px 16px 12px; text-align: center; font-size: .9rem; }
+
+/* It stays above everything until the user answers, without blocking the game. */
+#consent:not(:empty) { position: sticky; bottom: 0; z-index: 40; }
+.consent {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px;
+  padding: 14px 20px;
+  border-top: 3px solid var(--gold);
+  background: var(--sheet);
+  box-shadow: 0 -4px 18px #0003;
+}
+.consent > div:first-child { flex: 0 1 720px; }
+.consent h2 { font-size: 1.05rem; }
+.consent p { margin: 4px 0; }
+.consent .quiet { padding: 0; font-weight: 400; }
+.consent-buttons { display: flex; gap: 10px; }
+.consent-buttons button { min-width: 130px; border-color: var(--red); }
+.notice { margin-top: 18px; padding-left: 12px; border-left: 4px solid var(--gold); color: var(--soft-ink); }

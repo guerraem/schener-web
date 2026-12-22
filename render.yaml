@@ -1,0 +1,19 @@
+# Optional: lets Render create the service from the repository (New > Blueprint).
+services:
+  - type: web
+    name: schener
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:          # Render asks for the values: they must not be written here
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: PRIVACY_CONTROLLER
+        sync: false
+      - key: PRIVACY_CONTACT
+        sync: false
+      - key: PRIVACY_PROCESSORS
+        value: Render, Upstash
